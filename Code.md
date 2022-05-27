@@ -45,6 +45,8 @@ def chars MultiplyOperator [$Whitespace] <*>
 def chars DivideOperator [$Whitespace] </>
 def chars ModuloOperator [$Whitespace] <%>
 def chars InclusiveOrOperator [$Whitespace] <|>
+def chars EqualOperator [$Whitespace] <=><=>
+def chars NotEqualOperator [$Whitespace] <!><=>
 def inline chars HardCastIndicatorOperator <!>
 def CastOperator ( $Type )
 def HardCastOperator ( $Type $HardCastIndicatorOperator )
@@ -52,6 +54,10 @@ def HardCastOperator ( $Type $HardCastIndicatorOperator )
 def inline AdditiveOperators:
   $AddOperator
   $SubtractOperator
+
+def inline EqualityOperators:
+  $EqualOperator
+  $NotEqualOperator
 
 def inline MultiplicativeOperators:
   $MultiplyOperator
@@ -81,8 +87,9 @@ def inline CastExpression $PostExpression
 def merge MultiplicativeExpression $CastExpression [ $MultiplicativeOperators $MultiplicativeExpression ]
 def merge AdditiveExpression $MultiplicativeExpression [ $AdditiveOperators $AdditiveExpression ]
 def merge InclusiveOrExpression $AdditiveExpression [ $InclusiveOrOperator $InclusiveOrExpression ]
+def merge EqualsExpression $InclusiveOrExpression [ $EqualityOperators $EqualsExpression ]
 
-def Expression $InclusiveOrExpression
+def Expression $EqualsExpression
 ```
 
 Example
@@ -133,6 +140,13 @@ def ParameterList:
 def inline keyword FunctionModifier:
   native
   inline
+
+def Statement:
+  $ReturnStatement
+  $FunctionCallStatement
+  $AssignmentStatement
+  $CreateAssignmentStatement
+  $IfStatement
 
 def FunctionModifiers:
   { $FunctionModifier $Whitespace }
@@ -218,6 +232,19 @@ Example
 ```zprol
 long abc = 123;
 int def = 2;
+```
+
+## If Statement
+
+Grammar
+```zld
+def IfStatement:
+  if ( $Expression ) $Code
+```
+
+Example
+```zprol
+if(1 + 1 == 2) {}
 ```
 
 ## Class
