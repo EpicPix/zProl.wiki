@@ -1,1 +1,1 @@
-TODO
+To compile a `zprol` file open the terminal, go to the location of `zProl.jar` and run `java -jar zProl.jar filename.zprol` which will make a `filename.zpil`, that is a compiled version of your code.
