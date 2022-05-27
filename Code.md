@@ -18,7 +18,6 @@ int64, long
 ```
 
 There is also a boolean implemented in the grammar
-
 ```zld
 def Boolean:
   true
