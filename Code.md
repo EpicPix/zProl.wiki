@@ -26,6 +26,63 @@ def Boolean:
 
 There is a `String` type in the `zprol.lang` namespace, which is automatically used.
 
+## Operators
+
+Grammar
+```zld
+def chars AddOperator [$Whitespace] <+>
+def chars SubtractOperator [$Whitespace] <->
+def chars MultiplyOperator [$Whitespace] <*>
+def chars DivideOperator [$Whitespace] </>
+def chars ModuloOperator [$Whitespace] <%>
+def chars InclusiveOrOperator [$Whitespace] <|>
+def inline chars HardCastIndicatorOperator <!>
+def CastOperator ( $Type )
+def HardCastOperator ( $Type $HardCastIndicatorOperator )
+
+def inline AdditiveOperators:
+  $AddOperator
+  $SubtractOperator
+
+def inline MultiplicativeOperators:
+  $MultiplyOperator
+  $DivideOperator
+  $ModuloOperator
+
+def inline CastOperators:
+  $CastOperator
+  $HardCastOperator
+```
+
+## Expression
+
+Grammar
+```zld
+def inline PostExpression:
+  ( $Expression )
+  $Integer
+  $Boolean
+  $String
+  $FunctionCall
+  $Accessor
+
+def CastExpression $CastOperators $CastExpression
+def inline CastExpression $PostExpression
+
+def merge MultiplicativeExpression $CastExpression [ $MultiplicativeOperators $MultiplicativeExpression ]
+def merge AdditiveExpression $MultiplicativeExpression [ $AdditiveOperators $AdditiveExpression ]
+def merge InclusiveOrExpression $AdditiveExpression [ $InclusiveOrOperator $InclusiveOrExpression ]
+
+def Expression $InclusiveOrExpression
+```
+
+Example
+```zprol
+1 + 1 * 2
+1
+9 | 7
+```
+
 ## Using
 
 Grammar
