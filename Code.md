@@ -1,6 +1,25 @@
 **Grammar is in [Zld](ZldFormat) format**
 
-## Function Declaration
+## Types
+
+There are a couple built-in types in zProl, which are:
+```
+void
+
+uint8, ubyte
+uint16, ushort
+uint32, uint
+uint64, ulong
+
+int8, byte
+int16, short
+int32, int
+int64, long
+```
+
+There is a `String` type in the `zprol.lang` namespace, which is automatically used.
+
+## Function
 
 Grammar
 
@@ -99,4 +118,50 @@ Example
 ```zprol
 long abc = 123;
 int def = 2;
+```
+
+## Class
+
+Grammar
+```zld
+def inline ClassElement:
+  $ClassField
+  $ClassMethod
+
+tok Class:
+  class $Identifier \{ {$ClassElement} \}
+```
+
+Example
+```zprol
+class test {}
+```
+
+## Class Field
+
+Grammar
+```zld
+def ClassField:
+  $Type $Identifier ;
+```
+
+Example
+```zprol
+uint64 abc;
+byte test;
+```
+
+## Class Method
+
+Grammar
+```zld
+def ClassMethod:
+  $FunctionModifiers $Type $Identifier ( [$ParameterList] ) $Code
+  $FunctionModifiers $Type $Identifier ( [$ParameterList] ) ;
+```
+
+Example
+```
+void test();
+uint8 test1(int a);
 ```
