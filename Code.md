@@ -17,11 +17,20 @@ int32, int
 int64, long
 ```
 
-There is also a boolean implemented in the grammar
 ```zld
 def Boolean:
   true
   false
+
+def inline Integer:
+  [$Whitespace] $DecimalInteger
+
+def chars DecimalInteger:
+  0
+  $NonZeroDecimalDigit { $DecimalDigits }
+
+def chars NonZeroDecimalDigit <1-9>
+def chars DecimalDigits <0-9>
 ```
 
 There is a `String` type in the `zprol.lang` namespace, which is automatically used.
