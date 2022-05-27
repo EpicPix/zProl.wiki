@@ -19,6 +19,33 @@ int64, long
 
 There is a `String` type in the `zprol.lang` namespace, which is automatically used.
 
+## Using
+
+Grammar
+```zld
+tok Using:
+  using $DotWord ;
+```
+
+Example
+```zprol
+using zprol.lang.amd64.syscalls;
+using something;
+```
+
+## Namespace
+
+Grammar
+```zld
+tok Namespace:
+  namespace $DotWord ;
+```
+
+Example
+```zprol
+namespace something;
+```
+
 ## Function
 
 Grammar
