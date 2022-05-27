@@ -4,4 +4,4 @@ To download the latest debug build go to the [latest build release](https://gith
 
 To check your current java version open a terminal and type `java --version` the first line should show the version, which should be atleast 17.
 
-Go to the [compilation wiki page](Compilation), if you followed everything.
+Go to the [compilation wiki page](Compilation) or [code](Code), if you followed everything.
