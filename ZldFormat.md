@@ -1,5 +1,28 @@
 This format is used for the grammar in this language.
 
+## Tokens
+Tokens are a type of definition, which are roots of parsing.
+
+For example
+```zld
+tok Example thing
+```
+
+Token `Example` will only work if there is `thing` otherwise there will be a parsing error, unless there is a different token which fulfills the requirements.
+
+Like
+```zld
+tok Example1 abc
+tok Example2 def
+```
+
+And then using it with a file that has
+```
+abc abc def
+```
+
+will return tokens `Example1 Example1 Example2`
+
 ## Installing in Maven
 
 You can use it in your own projects by using my maven repository, and then putting a dependency on `zprol-parser` which has `ZldParser` and `Parser`
