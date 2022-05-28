@@ -245,6 +245,7 @@ def IfStatement:
 Example
 ```zprol
 if(1 + 1 == 2) {}
+if(1 | 2 == 3) => something();
 ```
 
 ## Class
