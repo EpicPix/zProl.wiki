@@ -147,6 +147,7 @@ def Statement:
   $AssignmentStatement
   $CreateAssignmentStatement
   $IfStatement
+  $WhileStatement
 
 def FunctionModifiers:
   { $FunctionModifier $Whitespace }
@@ -246,6 +247,22 @@ Example
 ```zprol
 if(1 + 1 == 2) {}
 if(1 | 2 == 3) => something();
+```
+
+## While Statement
+
+Grammar
+```zld
+def WhileStatement:
+  while ( $Expression ) $Code
+```
+
+Example
+
+```zprol
+while(1 != 2) {
+  stdout("thing\n");
+} 
 ```
 
 ## Class
