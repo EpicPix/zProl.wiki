@@ -67,10 +67,20 @@ def test a b
 will just give `a b` instead of `a` and `b`
 
 ### `clean` flag
-TODO
+This defintiion will always return nothing, good for implementing whitespace.
 
 ### `merge` flag
-TODO
+Same as the `inline` flag, but only inline if there is one element.
+
+### Multi line
+You can put tokens and definitions on multiple lines by doing
+```
+def example:
+  abc
+  def
+```
+
+Which means there must be `:` at the end of the definition and next lines must have atleast one space.
 
 ## Special tokens in zld
 `$` `[]` `{}` `<>` (`chars` only)
