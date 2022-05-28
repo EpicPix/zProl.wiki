@@ -179,16 +179,16 @@ The filename is just for displaying errors, which means it doesn't have to be th
 
 If you want to load the `.zld` contents from a file you can do
 ```java
-ZldParser.load("example", java.nio.file.Files.readString(new File("example.zld").toPath()));
+ZldParser.load("example", java.nio.file.Files.readString(new java.io.File("example.zld").toPath()));
 ```
 
 To parse a file using the grammar file do
 ```java
-var tokens = Parser.tokenize(new File("filename"));
+var tokens = Parser.tokenize(new java.io.File("filename"));
 ```
 Replace `filename` with the actual file.
 
 The method returns an `ArrayList<Token>`, you can also generate a `.dot` file using
 ```java
-java.nio.file.Files.writeString(new File("example.dot").toPath(), Parser.generateParseTree(tokens));
+java.nio.file.Files.writeString(new java.io.File("example.dot").toPath(), Parser.generateParseTree(tokens));
 ```
