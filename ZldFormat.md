@@ -1,7 +1,7 @@
 This format is used for the grammar in this language.
 
 ## Tokens
-Tokens are a type of definition, which are roots of parsing.
+Tokens are a type of definition, which are roots of parsing, and cannot be invoked.
 
 For example
 ```zld
@@ -22,6 +22,42 @@ abc abc def
 ```
 
 will return tokens `Example1 Example1 Example2`
+
+## Defintions
+While tokens are the root, definitions are used by tokens and other definitions.
+
+```zld
+def abc thing
+```
+
+and then using
+```
+thing
+```
+in a file will not work, because it is not a token.
+
+There are also flags for definitions like `inline`, `keyword`, `chars`, `clean`, `merge`.
+If you use these flags, then they must be in that order.
+
+### `inline` flag
+This flag means that anything in this definition will be inlined into the definition that uses this defintion.
+
+### `keyword` flag
+TODO
+
+### `chars` flag
+TODO
+
+### `clean` flag
+TODO
+
+### `merge` flag
+TODO
+
+## Special tokens in zld
+`$` `[]` `{}` `<>` (`chars` only)
+
+TODO
 
 ## Installing in Maven
 
