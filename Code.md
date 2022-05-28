@@ -33,7 +33,7 @@ def chars NonZeroDecimalDigit <1-9>
 def chars DecimalDigits <0-9>
 ```
 
-There is a `String` type in the `zprol.lang` namespace, which is automatically used.
+There is a `String` type in the `zprol.lang` namespace. To use it you have to do `using zprol.lang;` at the beginning of the file.
 
 ## Operators
 
