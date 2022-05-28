@@ -85,16 +85,56 @@ Which means there must be `:` at the end of the definition and next lines must h
 ## Special tokens in zld
 
 ### Character `$`
-TODO
+This character is used to use another definitions in the current token/definition.
+
+For example
+```zld
+def a thing
+tok abc $a
+```
+The token `abc` will use the definition `a`, which means `abc` requires `thing`, this can be used with multiple definitions.
 
 ### Characters `[]`
-TODO
+Anything between `[` and `]` means it's optional.
+
+For example
+```zld
+def a thing [ maybe ]
+tok abc $a
+```
+The token `abc` might have `thing` or `thing`, `maybe`.
 
 ### Characters `{}`
-TODO
+Anything between `{` and `}` means that it can repeat.
+
+For example
+```zld
+tok abc maybe { thing }
+```
+The token `abc` might `maybe` and any amount of `thing`.
 
 ### Characters `<>`
-TODO
+These characters will only work if the flag `chars` is used.
+Anything between `<` and `>` means that it's just raw characters.
+
+You can also add `^` on the beginning of the character sequence to make it match anything but these characters.
+
+For example you can do
+```zld
+def chars AlphaNumeric <a-zA-Z0-9>
+tok input $AlphaNumeric
+```
+
+This will match anything that has `a-zA-Z0-9` characters, once, as there is no repeating.
+
+To make it match multiple characters do
+
+```zld
+def chars AlphaNumeric <a-zA-Z0-9> { <a-zA-Z0-9> }
+tok input $AlphaNumeric
+```
+
+And now it will match one or more characters
 
 ## Installing in Maven
 
