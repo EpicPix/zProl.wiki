@@ -42,11 +42,29 @@ If you use these flags, then they must be in that order.
 ### `inline` flag
 This flag means that anything in this definition will be inlined into the definition that uses this defintion.
 
+Example
+```zld
+def inline thing cool
+tok abc $thing
+```
+and
+```
+abc cool
+```
+
+will give you tokens `abc` and `cool` instead of `abc`, `thing{cool}`
+
 ### `keyword` flag
-TODO
+Any word declared in a definition with this flag must be a keyword added by code
 
 ### `chars` flag
-TODO
+Anything in this definition will get converted to a single string.
+
+Example
+```zld
+def test a b
+```
+will just give `a b` instead of `a` and `b`
 
 ### `clean` flag
 TODO
