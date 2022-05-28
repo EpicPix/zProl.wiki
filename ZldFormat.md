@@ -84,16 +84,16 @@ Which means there must be `:` at the end of the definition and next lines must h
 
 ## Special tokens in zld
 
-### Special `$`
+### Character `$`
 TODO
 
-### Special `[]`
+### Characters `[]`
 TODO
 
-### Special `{}`
+### Characters `{}`
 TODO
 
-### Special `<>`
+### Characters `<>`
 TODO
 
 ## Installing in Maven
