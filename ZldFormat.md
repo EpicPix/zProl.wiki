@@ -1,1 +1,58 @@
-todo
+This format is used for the grammar in this language.
+
+## Installing in Maven
+
+You can use it in your own projects by using my maven repository, and then putting a dependency on `zprol-parser` which has `ZldParser` and `Parser`
+
+Repository
+```xml
+<repositories>
+    <repository>
+        <id>epicpix</id>
+        <name>EpicPix</name>
+        <url>https://maven.epicpix.ga/releases/</url>
+    </repository>
+</repositories>
+```
+
+And the dependency
+```xml
+<dependencies>
+    <dependency>
+        <groupId>ga.epicpix</groupId>
+        <artifactId>zprol-parser</artifactId>
+        <version>1.0.0</version>
+    </dependency>
+</dependencies>
+```
+
+## Api Usage
+
+To import the parser do
+```java
+import ga.epicpix.zprol.parser.Parser;
+import ga.epicpix.zprol.parser.zld.ZldParser;
+```
+which will import the required classes.
+
+To load the `.zld` file do
+```java
+ZldParser.load("filename", "<contents>");
+```
+The filename is just for displaying errors, which means it doesn't have to be the actual filename.
+
+If you want to load the `.zld` contents from a file you can do
+```java
+ZldParser.load("example", java.nio.file.Files.readString(new File("example.zld").toPath()));
+```
+
+To parse a file using the grammar file do
+```java
+var tokens = Parser.tokenize(new File("filename"));
+```
+Replace `filename` with the actual file.
+
+The method returns an `ArrayList<Token>`, you can also generate a `.dot` file using
+```java
+java.nio.file.Files.writeString(new File("example.dot").toPath(), Parser.generateParseTree(tokens));
+```
