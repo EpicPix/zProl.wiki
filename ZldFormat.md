@@ -83,8 +83,17 @@ def example:
 Which means there must be `:` at the end of the definition and next lines must have atleast one space.
 
 ## Special tokens in zld
-`$` `[]` `{}` `<>` (`chars` only)
 
+### `$`
+TODO
+
+### `[]`
+TODO
+
+### `{}`
+TODO
+
+### `<>`
 TODO
 
 ## Installing in Maven
