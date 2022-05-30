@@ -71,6 +71,7 @@ This defintiion will always return nothing, good for implementing whitespace.
 
 ### `merge` flag
 Same as the `inline` flag, but only inline if there is one element.
+This flag will also merge multiple definitions if the definition is the same type
 
 ### Multi line
 You can put tokens and definitions on multiple lines by doing
