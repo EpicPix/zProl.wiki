@@ -36,7 +36,7 @@ thing
 ```
 in a file will not work, because it is not a token.
 
-There are also flags for definitions like `inline`, `keyword`, `chars`, `clean`, `merge`.
+There are also flags for definitions like `inline`, `keyword`, `chars`, `clean`, `merge`, `error`.
 If you use these flags, then they must be in that order.
 
 ### `inline` flag
@@ -72,6 +72,10 @@ This defintiion will always return nothing, good for implementing whitespace.
 ### `merge` flag
 Same as the `inline` flag, but only inline if there is one element.
 This flag will also merge multiple definitions if the definition is the same type
+
+### `error` flag
+This flag changes how the data is parsed. The format for data is `message </> tokens`.
+If the definition with the error flag is called then it first checks the tokens, if it succeeds then it throws an error with the location of the last token parsed and the `message`.
 
 ### Multi line
 You can put tokens and definitions on multiple lines by doing
@@ -158,7 +162,7 @@ And the dependency
     <dependency>
         <groupId>ga.epicpix</groupId>
         <artifactId>zprol-parser</artifactId>
-        <version>1.0.1</version>
+        <version>1.0.2</version>
     </dependency>
 </dependencies>
 ```
